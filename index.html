@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Gifts In 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F8FF; /* AliceBlue Background */
+            color: #1a1a1a; 
+            margin: 0;
+            /* Дозволяємо вертикальну прокрутку для всього тіла */
+            overflow-x: hidden; 
+            overflow-y: auto;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gift-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .gift-card.selected {
+            border-color: #fe2c55;
+            background-color: rgba(254, 44, 85, 0.1);
+            transform: scale(1.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #fe2c55 0%, #25f4ee 100%);
+            color: white; 
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:active {
+            opacity: 0.8;
+            transform: scale(0.98);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .error-msg {
+            display: none;
+            color: #fe2c55;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Decorative Background Elements */
+        #bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-logo {
+            position: absolute;
+            opacity: 0.12; 
+            pointer-events: none;
+            user-select: none;
+        }
+
+        #nicknameInput {
+            background-color: white;
+            color: #1a1a1a;
+            border-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div id="bg-container"></div>
+
+    <!-- PAGE 1: LOGIN -->
+    <div id="page1" class="page active justify-center">
+        <div class="mb-8">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/TikTok_logo.svg/1024px-TikTok_logo.svg.png" 
+                 alt="TikTok Logo" 
+                 class="w-48 h-auto object-contain">
+        </div>
+
+        <h1 class="text-3xl font-black mb-12 text-center tracking-tight text-[#1a1a1a]">
+            TikTok Gifts In 2026
+        </h1>
+        
+        <div class="w-full max-w-xs space-y-4">
+            <div class="relative">
+                <input type="text" id="nicknameInput" placeholder="Enter your nickname" 
+                       class="w-full border-2 rounded-full px-6 py-4 focus:outline-none focus:border-[#fe2c55] transition-all">
+                <div id="nickError" class="error-msg text-center">Please enter a nickname</div>
+            </div>
+            
+            <button onclick="goToPage2()" class="btn-primary w-full py-4 rounded-full font-bold text-lg shadow-lg">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: GIFT SELECTION -->
+    <div id="page2" class="page pt-10">
+        <header class="text-center mb-8">
+            <h2 class="text-2xl font-bold">Choose your gifts</h2>
+            <p class="text-zinc-500">You can select up to 3 icons</p>
+        </header>
+
+        <!-- Збільшено відступ знизу (pb-40), щоб останній ряд подарунків було видно над фіксованою кнопкою -->
+        <div class="grid grid-cols-2 gap-4 w-full max-w-md px-4 pb-40" id="giftsGrid">
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="1" data-name="Bubbly Kiss" data-src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/780e304a1f0926d9e4b08e4665bbc93d.png~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/780e304a1f0926d9e4b08e4665bbc93d.png~tplv-obj.webp" alt="Bubbly Kiss" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Bubbly Kiss</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="2" data-name="Gem Gun" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd06007ade737f1001977590b11d3f61~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd06007ade737f1001977590b11d3f61~tplv-obj.webp" alt="Gem Gun" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Gem Gun</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="3" data-name="Holiday Universe" data-src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/26b1c4e777cc486ae489ea7033ad8cbc.png~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/26b1c4e777cc486ae489ea7033ad8cbc.png~tplv-obj.webp" alt="Holiday Universe" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Holiday Universe</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="4" data-name="Pegasus" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/f600a2495ab5d250e7da2066484a9383.png~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/f600a2495ab5d250e7da2066484a9383.png~tplv-obj.webp" alt="Pegasus" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Pegasus</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="5" data-name="Arnold Warrior" data-src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/39e6edaa867fd08963b4a5e5db3862bc.png~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/39e6edaa867fd08963b4a5e5db3862bc.png~tplv-obj.webp" alt="Arnold the Warrior" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Arnold Warrior</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="6" data-name="Valerian's Oath" data-src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/27408e0429e288fc735e9f010da9fcf3.png~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/27408e0429e288fc735e9f010da9fcf3.png~tplv-obj.webp" alt="Valerian's Oath" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Valerian's Oath</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="7" data-name="Leon and Lion" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a291aedacf27d22c3fd2d83575d2bee9~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a291aedacf27d22c3fd2d83575d2bee9~tplv-obj.webp" alt="Leon and Lion" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Leon and Lion</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="8" data-name="Lion" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/4fb89af2082a290b37d704e20f4fe729~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/4fb89af2082a290b37d704e20f4fe729~tplv-obj.webp" alt="Lion" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Lion</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="9" data-name="TikTok Stars" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/b1667c891ed39fd68ba7252fff7a1e7c~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/b1667c891ed39fd68ba7252fff7a1e7c~tplv-obj.webp" alt="TikTok Stars" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">TikTok Stars</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="10" data-name="Houses Glory" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/8ec7d2a9521cae055105091246d5fdc5.png~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/8ec7d2a9521cae055105091246d5fdc5.png~tplv-obj.webp" alt="TikTok Houses Glory" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Houses Glory</span>
+            </div>
+
+            <div class="gift-card glass-panel p-4 flex flex-col items-center" data-id="11" data-name="Fly Love" data-src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a598ba4c7024f4d46c1268be4d82f901~tplv-obj.webp">
+                <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a598ba4c7024f4d46c1268be4d82f901~tplv-obj.webp" alt="Fly Love" class="w-20 h-20 object-contain mb-2">
+                <span class="text-xs font-medium">Fly Love</span>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 left-0 w-full p-6 bg-white/70 backdrop-blur-md border-t border-gray-100 z-50">
+            <!-- Блок giftError видалено -->
+            <button onclick="goToPage3()" class="btn-primary w-full py-4 rounded-full font-bold text-lg shadow-lg">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: RESULT -->
+    <div id="page3" class="page justify-start pt-12">
+        <div class="glass-panel w-full max-w-sm p-8 text-center space-y-6">
+            <div class="inline-block px-6 py-2 bg-[#fe2c55] text-white rounded-full text-lg font-bold shadow-lg" id="displayNickname">
+                @Nickname
+            </div>
+            
+            <div class="space-y-2">
+                <h3 class="text-3xl font-black">Congratulations!</h3>
+                <p class="text-zinc-500">Your selected gifts for 2026:</p>
+            </div>
+
+            <div id="selectedGiftsContainer" class="flex flex-wrap justify-center gap-4 py-4">
+                <!-- Selected images will appear here -->
+            </div>
+
+            <button onclick="resetApp()" class="w-full py-3 text-zinc-400 font-medium hover:text-black transition-colors">
+                Try again
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let nickname = "";
+        let selectedGifts = [];
+
+        // Background Logo Generation
+        const bgImages = [
+            "https://images.icon-icons.com/2553/PNG/512/tiktok_logo_icon_153030.png",
+            "https://static.vecteezy.com/system/resources/thumbnails/018/930/577/small/tiktok-logo-tikok-icon-transparent-tikok-app-logo-free-png.png"
+        ];
+
+        function createBgLogos() {
+            const container = document.getElementById('bg-container');
+            const count = 12;
+
+            for (let i = 0; i < count; i++) {
+                const img = document.createElement('img');
+                img.src = bgImages[Math.floor(Math.random() * bgImages.length)];
+                img.className = 'floating-logo';
+                
+                const top = Math.random() * 95;
+                const left = Math.random() * 95;
+                const rotation = Math.random() * 360;
+                const size = 40 + Math.random() * 80;
+
+                img.style.top = `${top}%`;
+                img.style.left = `${left}%`;
+                img.style.transform = `rotate(${rotation}deg)`;
+                img.style.width = `${size}px`;
+                img.style.height = 'auto';
+
+                container.appendChild(img);
+            }
+        }
+
+        window.onload = createBgLogos;
+
+        // Selection Logic
+        function initSelection() {
+            document.querySelectorAll('.gift-card').forEach(card => {
+                card.onclick = () => {
+                    const giftId = card.getAttribute('data-id');
+                    const giftSrc = card.getAttribute('data-src');
+                    const giftName = card.getAttribute('data-name');
+
+                    if (selectedGifts.some(g => g.id === giftId)) {
+                        selectedGifts = selectedGifts.filter(g => g.id !== giftId);
+                        card.classList.remove('selected');
+                    } else {
+                        if (selectedGifts.length < 3) {
+                            selectedGifts.push({ id: giftId, src: giftSrc, name: giftName });
+                            card.classList.add('selected');
+                        }
+                        // Повідомлення про помилку більше не показується
+                    }
+                };
+            });
+        }
+
+        initSelection();
+
+        function goToPage2() {
+            const input = document.getElementById('nicknameInput');
+            const error = document.getElementById('nickError');
+            
+            if (input.value.trim() === "") {
+                error.style.display = 'block';
+                return;
+            }
+            
+            nickname = input.value.trim();
+            error.style.display = 'none';
+            
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function goToPage3() {
+            if (selectedGifts.length === 0) return;
+
+            document.getElementById('displayNickname').innerText = `@${nickname}`;
+            const container = document.getElementById('selectedGiftsContainer');
+            container.innerHTML = '';
+
+            selectedGifts.forEach(gift => {
+                const imgWrap = document.createElement('div');
+                imgWrap.className = 'flex flex-col items-center animate-bounce';
+                imgWrap.style.animationIterationCount = '1';
+                imgWrap.style.animationDuration = '1s';
+
+                const img = document.createElement('img');
+                img.src = gift.src;
+                img.className = 'w-24 h-24 object-contain drop-shadow-2xl rounded-lg';
+                img.onerror = function() { this.src = 'https://via.placeholder.com/100?text=Gift'; };
+                
+                const label = document.createElement('span');
+                label.className = 'text-[10px] text-zinc-400 mt-2 uppercase tracking-widest';
+                label.innerText = gift.name;
+
+                imgWrap.appendChild(img);
+                imgWrap.appendChild(label);
+                container.appendChild(imgWrap);
+            });
+
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function resetApp() {
+            nickname = "";
+            selectedGifts = [];
+            document.getElementById('nicknameInput').value = "";
+            document.querySelectorAll('.gift-card').forEach(c => c.classList.remove('selected'));
+            
+            document.getElementById('page3').classList.remove('active');
+            document.getElementById('page1').classList.add('active');
+        }
+    </script>
+</body>
+</html>
